@@ -1,0 +1,141 @@
+{
+  "workday": {
+    "description": "Workday is used to log hours, manage your profile, request vacation days and complete onboarding tasks.",
+    "link": "https://wd103.myworkday.com/roboyo/d/home.htmld",
+    "contact": "hr@company.com",
+    "keywords": ["workday", "log hours", "timesheet", "time tracking", "profile", "request vacation", "holidays"]
+  },
+  "vacations": {
+    "description": "Vacation days can be requested through Workday. If you have doubts about the vacation policy, contact HR.",
+    "link": "https://workday.example.com/vacations",
+    "contact": "hr@company.com",
+    "keywords": ["vacation", "vacations", "holiday", "holidays", "days off", "annual leave", "request vacation", "time off"]
+  },
+  "it ticket": {
+    "description": "IT tickets can be opened through the internal support portal for access issues, laptop problems, VPN, MFA or technical incidents.",
+    "link": "https://roboyo.sharepoint.com/sites/RoboyoIntranet/SitePages/IT-Request-Forms.aspx",
+    "contact": "it-support@company.com",
+    "keywords": [
+  "ticket",
+  "it ticket",
+  "support ticket",
+  "open ticket",
+  "open ticket page",
+  "ticket page",
+  "ticket portal",
+  "open ticket portal",
+  "it support",
+  "support",
+  "support page",
+  "support portal",
+  "open support page",
+  "technical issue",
+  "access issue",
+  "problem",
+  "incident"
+]
+  },
+  "vpn": {
+    "description": "VPN is required for secure remote access to internal systems.",
+    "link": "https://vpn.example.com",
+    "contact": "it-support@company.com",
+    "keywords": ["vpn", "remote access", "connect from home", "connection issue", "secure access"]
+  },
+  "roboyo company": {
+    "description": "Roboyo is a global company specialized in intelligent automation, process automation and transformation services. For general company information, you can visit the official Roboyo website.",
+    "link": "https://roboyo.global/",
+    "contact": "",
+    "keywords": ["roboyo", "company", "about roboyo", "what is roboyo", "corporate", "global company", "business"]
+  },
+  "roboyo intranet": {
+    "description": "The Roboyo Intranet is the internal SharePoint site where employees can find company resources, internal news, operational information and department-specific content.",
+    "link": "https://roboyo.sharepoint.com/sites/RoboyoIntranet",
+    "contact": "",
+    "keywords": ["intranet", "sharepoint", "internal portal", "internal information", "roboyo intranet", "company resources"]
+  },
+  "go to market": {
+    "description": "The Go-To-Market section in the Roboyo Intranet contains commercial and market-related internal information.",
+    "link": "https://roboyo.sharepoint.com/sites/RoboyoIntranet",
+    "contact": "",
+    "keywords": ["go to market", "sales", "commercial", "market"]
+  },
+  "global practices": {
+    "description": "The Global Practices section in the Roboyo Intranet contains information about Roboyo practice areas and capabilities.",
+    "link": "https://roboyo.sharepoint.com/sites/RoboyoIntranet",
+    "contact": "",
+    "keywords": ["global practices", "practices", "capabilities", "service lines"]
+  },
+  "people": {
+    "description": "The People section in the Roboyo Intranet contains HR and employee-related information.",
+    "link": "https://roboyo.sharepoint.com/sites/RoboyoIntranet",
+    "contact": "",
+    "keywords": ["people", "hr", "human resources", "employees", "vacations", "benefits"]
+  },
+  "roboyo regions": {
+    "description": "The Roboyo Regions section in the Roboyo Intranet contains region-specific information.",
+    "link": "https://roboyo.sharepoint.com/sites/RoboyoIntranet",
+    "contact": "",
+    "keywords": ["regions", "roboyo regions", "countries", "local information"]
+  },
+  "groot systems": {
+    "description": "The Groot Systems section in the Roboyo Intranet contains information related to internal systems and tools.",
+    "link": "https://roboyo.sharepoint.com/sites/RoboyoIntranet",
+    "contact": "",
+    "keywords": ["groot systems", "systems", "tools", "internal systems"]
+  },
+  "operations": {
+    "description": "The Operations section in the Roboyo Intranet contains operational information and internal processes.",
+    "link": "https://roboyo.sharepoint.com/sites/RoboyoIntranet",
+    "contact": "",
+    "keywords": ["operations", "processes", "internal operations", "operational information"]
+  },
+  "case studies": {
+  "description": "Case Studies are part of the Go-To-Market section in the Roboyo Intranet. They contain real customer success stories, project examples and use cases that showcase Roboyo's capabilities.",
+  "link": "https://roboyo.sharepoint.com/sites/RoboyoIntranet/Customer%20Stories/Forms/AllItems.aspx",
+  "contact": "",
+  "keywords": [
+    "case studies",
+    "customer stories",
+    "examples",
+    "projects",
+    "use cases",
+    "client stories",
+    "sales material",
+    "go to market"
+  ]
+  },
+  "onboarding journey": {
+  "description": "The onboarding journey at Roboyo helps employees get up to speed during their first days, weeks and first 30 days. It includes guidance, attending trainings, setting up tools, and collaborating with your manager and buddy.",
+  "link": "https://roboyo.sharepoint.com/sites/RoboyoIntranet/SitePages/Onboarding/Your-Onboarding-Journey-at-Roboyo.aspx",
+  "contact": "",
+  "keywords": [
+  "journey",
+  "onboarding journey",
+      "lost",
+      "confused",
+      "not sure"
+]
+},
+  "onboarding checklist": {
+    "description": "If you are unsure how to start, Roboyo provides an Onboarding Checklist for New Joiners that guides you step by step through your first day, first week, first 15 days and first 30 days. On Day 1, you should join your IT onboarding session, meet your buddy, review your Outlook calendar, verify your system access with your manager and update your system profiles. During your first week, you should complete your Workday training, read the Onboarding Intranet page and optionally update your LinkedIn profile. Remember to review your checklist regularly and mark tasks as completed to stay organized and make sure nothing is missed. If you are missing access to any system, you may need to contact IT or create a support request.",
+    "link": "https://roboyo.sharepoint.com/:x:/r/sites/roboyoteam/Freigegebene%20Dokumente/06_HUMAN%20RESOURCES/01_GLOBAL/05_Training%20%26%20Development/Onboarding%20Checklists/Onboarding%20Checklist%20for%20New%20Joiners.xlsx?d=w6d239f8b546c4e2ebdcc55bfc08b357e&csf=1&web=1&e=L00Uti",
+    "contact": "",
+    "keywords": [
+      "checklist",
+      "onboarding checklist",
+      "first day",
+      "primer día",
+      "first week",
+      "primeros días",
+      "where to start",
+      "cómo empezar",
+      "no sé qué hacer",
+      "getting started",
+      "new joiner",
+      "guide",
+      "guía",
+      "help me start"
+      
+    ]
+  }
+}

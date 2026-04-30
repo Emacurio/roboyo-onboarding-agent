@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Roboyo Onboarding Agent</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        font-family: 'Inter', sans-serif;
+        background: #F2F4F7;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        height: 100vh;
+        overflow: hidden;
+    }
+
+    .sidebar {
+        width: 260px;
+        background: #003F63;
+        color: white;
+        padding: 30px 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 25px;
+    }
+
+    .sidebar img { width: 120px; }
+
+    .menu-btn {
+        background: #00649E;
+        border: none;
+        padding: 12px 18px;
+        width: 100%;
+        color: white;
+        border-radius: 10px;
+        cursor: pointer;
+        text-align: left;
+        font-weight: 600;
+        transition: 0.2s ease;
+    }
+
+    .menu-btn:hover {
+        background: #007DBD;
+        transform: translateX(2px);
+    }
+
+    .chat-container {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        padding: 35px;
+        overflow: hidden;
+    }
+
+    .chat-container h2 {
+        margin: 0 0 22px 0;
+        font-size: 28px;
+    }
+
+    #chat {
+        flex: 1;
+        overflow-y: auto;
+        padding-right: 16px;
+    }
+
+    .msg {
+        margin-bottom: 16px;
+        display: flex;
+    }
+
+    .msg.user { justify-content: flex-end; }
+    .msg.assistant { justify-content: flex-start; }
+
+    .bubble-user {
+        background: #DCF7C5;
+        padding: 12px 16px;
+        border-radius: 18px;
+        max-width: 65%;
+        line-height: 1.45;
+        font-size: 15px;
+    }
+
+    .bubble-bot {
+        background: white;
+        padding: 18px 22px;
+        border-radius: 18px;
+        max-width: 68%;
+        box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+        line-height: 1.45;
+        font-size: 15px;
+        color: #111827;
+    }
+
+    .bubble-bot h2,
+    .bubble-bot h3 {
+        margin: 4px 0 12px 0;
+        font-size: 22px;
+        line-height: 1.25;
+    }
+
+    .bubble-bot p {
+        margin: 7px 0;
+    }
+
+    .bubble-bot ul {
+        margin: 8px 0 8px 0;
+        padding-left: 22px;
+    }
+
+    .bubble-bot li {
+        margin: 4px 0;
+    }
+
+    .bubble-bot b {
+        font-weight: 700;
+    }
+
+    .bubble-bot a {
+        color: #00649E;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .bubble-bot a:hover {
+        text-decoration: underline;
+    }
+
+    .bubble-bot .section-title {
+        display: block;
+        margin-top: 12px;
+        margin-bottom: 6px;
+        font-weight: 700;
+        color: #003F63;
+    }
+
+    .thinking {
+        background: white;
+        padding: 14px 18px;
+        border-radius: 18px;
+        max-width: 65%;
+        box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+        color: #555;
+        font-style: italic;
+        line-height: 1.45;
+    }
+
+    .dots::after {
+        content: "";
+        animation: dots 1.2s steps(3, end) infinite;
+    }
+
+    @keyframes dots {
+        0% { content: ""; }
+        33% { content: "."; }
+        66% { content: ".."; }
+        100% { content: "..."; }
+    }
+
+    .input-area {
+        display: flex;
+        gap: 10px;
+        padding-top: 14px;
+    }
+
+    input {
+        flex: 1;
+        padding: 14px;
+        border-radius: 12px;
+        border: 1px solid #C7CBD1;
+        font-family: 'Inter', sans-serif;
+        font-size: 14px;
+    }
+
+    input:focus {
+        outline: none;
+        border-color: #00649E;
+        box-shadow: 0 0 0 2px rgba(0,100,158,0.12);
+    }
+
+    button.send-btn {
+        background: #003F63;
+        color: white;
+        padding: 14px 22px;
+        border: none;
+        border-radius: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.2s ease;
+    }
+
+    button.send-btn:hover {
+        background: #00649E;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <img src="/static/roboyo_logo.png">
+    <h3>Onboarding Agent</h3>
+
+    <button class="menu-btn" onclick="sendOption('How can I log my hours?')">⏱ Log my hours</button>
+    <button class="menu-btn" onclick="sendOption('Where can I request vacations?')">🌴 Request vacations</button>
+    <button class="menu-btn" onclick="sendOption('How can I open an IT ticket?')">🛠 Open IT ticket</button>
+    <button class="menu-btn" onclick="sendOption('Where can I find Workday?')">💼 Find Workday</button>
+    <button class="menu-btn" onclick="sendOption('Who should I contact if I have access issues?')">🔐 Access issues</button>
+</div>
+
+<div class="chat-container">
+    <h2>Your Roboyo Onboarding Assistant 🤖</h2>
+
+    <div id="chat"></div>
+
+    <div class="input-area">
+        <input id="msg" placeholder="Ask your onboarding question..." onkeydown="checkEnter(event)">
+        <button class="send-btn" onclick="sendMessage()">Send</button>
+    </div>
+</div>
+
+<script>
+function addMessage(role, text) {
+    const wrapper = document.createElement("div");
+    wrapper.className = "msg " + role;
+
+    const bubble = document.createElement("div");
+    bubble.className = role === "user" ? "bubble-user" : "bubble-bot";
+
+    bubble.innerHTML = text;
+    wrapper.appendChild(bubble);
+
+    document.getElementById("chat").appendChild(wrapper);
+    document.getElementById("chat").scrollTop =
+        document.getElementById("chat").scrollHeight;
+}
+
+function addThinkingMessage() {
+    const id = "thinking-" + Date.now();
+
+    const wrapper = document.createElement("div");
+    wrapper.className = "msg assistant";
+    wrapper.id = id;
+
+    const bubble = document.createElement("div");
+    bubble.className = "thinking";
+    bubble.innerHTML = "Agent is thinking<span class='dots'></span>";
+
+    wrapper.appendChild(bubble);
+    document.getElementById("chat").appendChild(wrapper);
+
+    document.getElementById("chat").scrollTop =
+        document.getElementById("chat").scrollHeight;
+
+    return id;
+}
+
+function removeThinkingMessage(id) {
+    const element = document.getElementById(id);
+    if (element) {
+        element.remove();
+    }
+}
+
+function checkEnter(e) {
+    if (e.key === "Enter") sendMessage();
+}
+
+async function sendMessage() {
+    const msgInput = document.getElementById("msg");
+    const msg = msgInput.value.trim();
+    if (!msg) return;
+
+    addMessage("user", msg);
+    msgInput.value = "";
+
+    const thinkingId = addThinkingMessage();
+
+    const resp = await fetch("/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: msg })
+    });
+
+    const data = await resp.json();
+
+    removeThinkingMessage(thinkingId);
+    addMessage("assistant", data.response);
+}
+
+async function sendOption(option) {
+    addMessage("user", option);
+
+    const thinkingId = addThinkingMessage();
+
+    const resp = await fetch("/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: option })
+    });
+
+    const data = await resp.json();
+
+    removeThinkingMessage(thinkingId);
+    addMessage("assistant", data.response);
+}
+
+window.onload = async () => {
+    const resp = await fetch("/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: "WELCOME" })
+    });
+
+    const data = await resp.json();
+    addMessage("assistant", data.response);
+};
+</script>
+
+</body>
+</html>
